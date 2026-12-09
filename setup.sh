@@ -34,7 +34,11 @@ command -v "$PYTHON" >/dev/null || die "$PYTHON not found"
 
 # TODO 2: fail with a clear message when "$PYTHON" is older than 3.12.
 #         Hint: "$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'
-
+# Verify Python >= 3.12
+if ! "$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'; then
+    echo "ERROR: Python 3.12 or newer is required (found $("$PYTHON" --version 2>&1))." >&2
+    exit 1
+fi
 if [[ ! -d .venv ]]; then
   log "creating virtual environment"
   "$PYTHON" -m venv .venv
